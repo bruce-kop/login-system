@@ -4,10 +4,8 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public record RequestInfo(String ip, String userAgent) {
     public static RequestInfo from(HttpServletRequest request) {
-        String forwarded = request.getHeader("X-Forwarded-For");
-        String ip = forwarded == null || forwarded.isBlank()
-                ? request.getRemoteAddr()
-                : forwarded.split(",", 2)[0].trim();
+        String realIp = request.getHeader("X-Real-IP");
+        String ip = realIp == null || realIp.isBlank() ? request.getRemoteAddr() : realIp.trim();
         return new RequestInfo(truncate(ip, 45), truncate(request.getHeader("User-Agent"), 255));
     }
 
