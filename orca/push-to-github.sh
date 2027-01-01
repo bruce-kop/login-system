@@ -15,7 +15,14 @@ fi
 case "$REPO" in
   https://github.com/*) URL="$REPO.git" ;;
   git@github.com:*) URL="$REPO" ;;
-  */*) URL="https://github.com/$REPO.git" ;;
+  */*)
+    # 当本机已配置 ssh.github.com:443 走 SSH 时，优先用 SSH 远端（HTTPS 在此网络下不稳定）
+    if [[ -f "$HOME/.ssh/config" ]] && grep -q "HostName ssh.github.com" "$HOME/.ssh/config"; then
+      URL="git@github.com:$REPO.git"
+    else
+      URL="https://github.com/$REPO.git"
+    fi
+    ;;
   *) echo "仓库格式应为 owner/repo 或 GitHub URL" >&2; exit 1 ;;
 esac
 
@@ -52,4 +59,4 @@ if ! GIT_TERMINAL_PROMPT=0 git push --dry-run -u origin "$BRANCH" >/dev/null 2>&
 fi
 echo "==> 推送 origin/$BRANCH"
 git push -u origin "$BRANCH"
-echo "完成：https://github.com/${REPO}"
+echo "完成：$URL"
