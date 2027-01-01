@@ -26,3 +26,4 @@ redis-data/
 
 # Local Orca run IDs
 orca/.run-env
+orca/.run-env.*
