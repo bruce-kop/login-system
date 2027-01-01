@@ -39,6 +39,8 @@
 | 运维工程师 | codex | `orca/roles/04-devops.md` |
 | 测试工程师 | claude | `orca/roles/05-qa.md` |
 
+> 完整的 Orca 环境配置、Bot/编排 ID、GitHub 交付配置与当前运行状态见 [`orca-setup.md`](orca-setup.md)。
+
 ## 启动顺序
 
 1. 在 Orca 侧边栏打开任一 Bot 的聊天，粘贴 `orca/bot-create-commands.txt` 中的 6 条命令，逐张点击卡片上的 **Create bot** 完成角色创建；再把对应 `orca/roles/*.md` 全文贴入该 Bot 的 `SOUL.md`（或其首条聊天消息）。
