@@ -1,8 +1,10 @@
 package com.example.loginsystem;
 
 import com.example.loginsystem.domain.LoginAudit;
+import com.example.loginsystem.domain.RegisterAudit;
 import com.example.loginsystem.domain.UserAccount;
 import com.example.loginsystem.repository.LoginAuditRepository;
+import com.example.loginsystem.repository.RegisterAuditRepository;
 import com.example.loginsystem.repository.UserAccountRepository;
 import com.example.loginsystem.state.SecurityStateStore;
 import org.junit.jupiter.api.Test;
@@ -29,15 +31,20 @@ class LoginSystemApplicationTest {
     @MockBean SecurityStateStore stateStore;
     @Autowired UserAccountRepository users;
     @Autowired LoginAuditRepository audits;
+    @Autowired RegisterAuditRepository registerAudits;
 
     @Test
     void fullApplicationContextStartsWithJpaRepositories() {
         UserAccount saved = users.save(new UserAccount("alice", "bcrypt-placeholder", "alice@example.com"));
         LoginAudit audit = audits.save(new LoginAudit("alice", true, "127.0.0.1", "JUnit"));
+        RegisterAudit registerAudit = registerAudits.save(
+                new RegisterAudit("new-user", "SUCCESS", "127.0.0.1", "JUnit"));
 
         assertThat(saved.getId()).isPositive();
         assertThat(users.findByUsername("alice")).isPresent();
         assertThat(audit.getId()).isPositive();
         assertThat(audit.getCreatedAt()).isNotNull();
+        assertThat(registerAudit.getId()).isPositive();
+        assertThat(registerAudit.getCreatedAt()).isNotNull();
     }
 }

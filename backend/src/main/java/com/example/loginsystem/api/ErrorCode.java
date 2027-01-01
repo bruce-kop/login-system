@@ -6,6 +6,7 @@ public enum ErrorCode {
     VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "参数校验失败"),
     CAPTCHA_INVALID(HttpStatus.BAD_REQUEST, "验证码错误"),
     CAPTCHA_EXPIRED(HttpStatus.BAD_REQUEST, "验证码已过期"),
+    USERNAME_TAKEN(HttpStatus.CONFLICT, "用户名已被使用"),
     INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "用户名或密码错误"),
     ACCOUNT_LOCKED(HttpStatus.FORBIDDEN, "账号已锁定，请稍后再试"),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "未认证或登录状态已失效"),

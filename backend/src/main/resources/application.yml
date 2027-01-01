@@ -53,6 +53,9 @@ app:
   reset:
     code-ttl: ${RESET_CODE_TTL:600}
     max-attempts: ${RESET_MAX_ATTEMPTS:5}
+  register:
+    max-per-ip: ${REGISTER_MAX_PER_IP:10}
+    window-seconds: ${REGISTER_WINDOW_SECONDS:600}
   mail:
     dev-mode: ${MAIL_DEV_MODE:false}
     from: ${MAIL_FROM:no-reply@example.com}

@@ -35,6 +35,7 @@ class JwtServiceTest {
         AppProperties properties = new AppProperties(
                 new AppProperties.Jwt("too-short", 900), 604800, 300,
                 new AppProperties.Login(5, 900), new AppProperties.Reset(600, 5),
+                new AppProperties.Register(10, 600),
                 new AppProperties.Mail(true, "x@example.com"), new AppProperties.Cookie(true),
                 new AppProperties.Admin("", "", ""));
 
