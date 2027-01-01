@@ -47,13 +47,13 @@ public class RedisSecurityStateStore implements SecurityStateStore {
 
     @Override
     public long incrementAndExpire(String key, Duration ttl) {
-        Long value = redis.execute(INCREMENT_AND_EXPIRE_SCRIPT, List.of(key), seconds(ttl));
+        Long value = redis.execute(INCREMENT_AND_EXPIRE_SCRIPT, List.of(key), String.valueOf(seconds(ttl)));
         return value == null ? 0 : value;
     }
 
     @Override
     public long incrementFixedWindow(String key, Duration ttl) {
-        Long value = redis.execute(INCREMENT_FIXED_WINDOW_SCRIPT, List.of(key), seconds(ttl));
+        Long value = redis.execute(INCREMENT_FIXED_WINDOW_SCRIPT, List.of(key), String.valueOf(seconds(ttl)));
         return value == null ? 0 : value;
     }
 
