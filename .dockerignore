@@ -1,0 +1,27 @@
+.git
+.github
+.idea
+.vscode
+.DS_Store
+
+# Secrets and local configuration must never enter an image build context.
+.env
+**/.env
+**/.env.*
+!/.env.example
+*.pem
+*.key
+
+# Generated dependencies and build output
+backend/target
+frontend/node_modules
+frontend/dist
+frontend/.vite
+**/*.log
+
+# Files unrelated to the two application images
+docs
+orca
+orca.yaml
+mysql-data
+redis-data
