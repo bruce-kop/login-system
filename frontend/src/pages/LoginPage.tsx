@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import FormField from '../components/FormField'
 import { fetchCaptcha } from '../api/auth'
 import { toApiError } from '../api/client'
@@ -17,8 +17,11 @@ function formatDuration(totalSeconds: number): string {
 export default function LoginPage() {
   const { login, user, isRestoring } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [searchParams] = useSearchParams()
   const redirect = safeRedirect(searchParams.get('redirect'))
+  // 注册成功后经 navigate('/login', { state: { registered: true } }) 引导至此（AC-R06）。
+  const registered = (location.state as { registered?: boolean } | null)?.registered === true
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -130,6 +133,12 @@ export default function LoginPage() {
         <h1 className="auth-title">登录</h1>
         <p className="auth-subtitle">登录页面系统</p>
 
+        {registered && (
+          <div className="alert alert-info" role="status">
+            注册成功，请登录
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} noValidate>
           <FormField
             id="username"
@@ -230,6 +239,10 @@ export default function LoginPage() {
         <div className="auth-footer">
           <Link to="/forgot-password" className="link">
             忘记密码？
+          </Link>
+          <span className="auth-footer-divider">·</span>
+          <Link to="/register" className="link">
+            注册账号
           </Link>
         </div>
       </main>
