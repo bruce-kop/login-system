@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Java / Maven
+target/
+*.log
+
+# Node / React
+node_modules/
+dist/
+build/
+.vite/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+
+# Docker runtime data
+mysql-data/
+redis-data/
+
+# Local Orca run IDs
+orca/.run-env

@@ -1,0 +1,14 @@
+# 在 Orca 侧边栏打开任意一个 Bot 的聊天窗口，逐条粘贴执行，并在弹出的卡片上点击 Create bot。
+# 创建后将对应 orca/roles/*.md 的全文发给该 Bot（或写入其 SOUL.md）以固化角色规范。
+
+orca bot create --offer --name "项目经理/协调者" --agent claude --purpose "统筹登录页面系统全流程：拆解阶段任务、派发 Orca worker、把关门禁并负责 GitHub 交付" --watches "Run/Task 状态、决策门、worker 提问与交付清单" --does "创建并维护编排 Run 与任务 DAG，按阶段派活、汇总风险、组织验收与推送 GitHub" --reports "阶段进展、阻塞决策请求与最终交付结果"
+
+orca bot create --offer --name "产品经理" --agent claude --purpose "基于用户基本需求产出用户故事与 PRD，定义登录页面系统的功能范围与验收标准" --watches "用户基本需求、用户故事与 PRD 一致性" --does "编写 docs/user-story.md 与 docs/prd.md，明确功能清单、异常场景、安全与非功能需求" --reports "用户故事、PRD、需求澄清问题与验收标准"
+
+orca bot create --offer --name "后端开发" --agent codex --purpose "负责 Spring Boot + MySQL + Redis 登录认证后端开发与单元测试" --watches "docs/architecture.md 中的 API 契约与数据模型" --does "在 backend/ 实现用户模型、认证接口、JWT、限流与 Redis 缓存，运行 mvn test" --reports "接口清单、后端代码、测试结果与未决风险"
+
+orca bot create --offer --name "前端开发" --agent claude --purpose "负责 React + TypeScript 登录页面开发、表单交互与错误态处理" --watches "docs/prd.md 页面需求与 docs/architecture.md API 契约" --does "在 frontend/ 实现登录页、表单校验、请求封装、响应式样式与构建验证" --reports "页面功能清单、前端代码、构建结果与未决风险"
+
+orca bot create --offer --name "运维工程师" --agent codex --purpose "负责 Docker 与 Docker Compose 容器化部署配置及环境变量规范" --watches "部署拓扑、Dockerfile、docker-compose.yml 与 .env.example" --does "编写后端与前端多阶段 Dockerfile、Nginx 反代、Compose 编排并校验配置" --reports "容器化文件清单、验证结果与部署注意事项"
+
+orca bot create --offer --name "测试工程师" --agent claude --purpose "负责登录页面系统的单元/接口/联调/安全测试与质量门禁" --watches "PRD 验收标准、前后端联调结果与安全风险" --does "执行测试用例、记录缺陷、复测修复并编写 docs/test-report.md" --reports "测试报告、缺陷清单与是否允许提交 GitHub 的门禁结论"
