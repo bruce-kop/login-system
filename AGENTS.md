@@ -38,4 +38,12 @@
 - 禁止提交任何密钥、真实密码、生产配置；示例配置统一放 `.env.example`。
 - Worker 完成后必须发送 `worker_done`，并同时携带 `taskId` 与 `dispatchId`。
 
-详细流程、角色提示词与阶段模板见 `docs/workflow.md`、`orca/roles/` 与 `docs/templates/`。
+## 增量功能分支策略（当前迭代：用户注册）
+- 本轮在分支 `register` 上进行，基分支为 `main`（`bcf5e1d`）；项目路径 `/Users/kop/orca/projects/user-register`，与 `login-system` 同属 Orca 项目 `github:bruce-kop/login-system`。
+- 只实现用户注册相关增量，**不得回退或重写既有登录功能**；文件作用域沿用各角色规范。
+- 增量阶段产物统一写入 `docs/register/`，**不要覆盖** `docs/prd.md`、`docs/architecture.md`、`docs/test-report.md`（首版门禁证据）。
+- 本轮编排 Run ID 见 `orca/.run-env.register`，任务编号 `R1..R7`，勿与首版 `T1..T8` 混淆。
+- 交付方式为向 `main` 开 PR（`git push -u origin register` 后建 PR），禁止直接推送 `main`；推送前确认 `docs/register/test-report.md` 门禁结论为通过。
+- 需求歧义与安全边界（验证码、密码策略、限流、枚举防护、唯一性校验）必须先经 `ask` 或决策门确认，不得自行假设。
+
+详细流程、角色提示词与阶段模板见 `docs/workflow.md`、`orca/roles/` 与 `docs/templates/`；增量流程见 `docs/register/README.md`。

@@ -24,7 +24,8 @@ public class SecurityConfig {
                 .logout(logout -> logout.disable())
                 .authorizeHttpRequests(authorize -> authorize
                         .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
-                        .requestMatchers("/api/health", "/api/auth/captcha", "/api/auth/login",
+                        .requestMatchers("/api/health", "/api/auth/captcha", "/api/auth/register",
+                                "/api/auth/login",
                                 "/api/auth/refresh", "/api/auth/logout", "/api/password/forgot",
                                 "/api/password/reset", "/error").permitAll()
                         .requestMatchers("/api/**").authenticated()

@@ -1,5 +1,5 @@
 import client from './client'
-import type { ApiEnvelope, CaptchaData, LoginSuccessData, User } from './types'
+import type { ApiEnvelope, CaptchaData, LoginSuccessData, RegisterParams, User } from './types'
 
 /** GET /api/auth/captcha — 获取图形验证码 */
 export async function fetchCaptcha(): Promise<CaptchaData> {
@@ -25,6 +25,15 @@ export async function login(params: LoginParams): Promise<LoginSuccessData> {
     throw new Error(res.data.message || '登录失败')
   }
   return res.data.data
+}
+
+/** POST /api/auth/register — 用户注册（成功不签发令牌、不自动登录，返回后端提示文案）。 */
+export async function register(params: RegisterParams): Promise<string> {
+  const res = await client.post<ApiEnvelope<null>>('/auth/register', params)
+  if (res.data.code !== 'OK') {
+    throw new Error(res.data.message || '注册失败')
+  }
+  return res.data.message
 }
 
 /** POST /api/auth/refresh — 通过 refresh_token Cookie 恢复会话 */

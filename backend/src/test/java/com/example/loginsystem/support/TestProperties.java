@@ -12,6 +12,7 @@ public final class TestProperties {
                 300,
                 new AppProperties.Login(5, 900),
                 new AppProperties.Reset(600, 5),
+                new AppProperties.Register(10, 600),
                 new AppProperties.Mail(true, "no-reply@example.com"),
                 new AppProperties.Cookie(true),
                 new AppProperties.Admin("", "", "")

@@ -54,7 +54,9 @@ public class PasswordResetService {
             throw new AppException(ErrorCode.TOO_MANY_REQUESTS);
         }
 
-        userRepository.findByUsername(username).filter(UserAccount::isEnabled).ifPresent(user -> {
+        userRepository.findByUsername(username)
+                .filter(user -> user.isEnabled() && user.getEmail() != null)
+                .ifPresent(user -> {
             String code = String.format("%06d", random.nextInt(1_000_000));
             stateStore.put(codeKey(username), code, Duration.ofSeconds(properties.reset().codeTtl()));
             stateStore.delete(attemptsKey(username));

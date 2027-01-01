@@ -19,6 +19,12 @@ React 18 + TypeScript + Vite 实现的登录页面系统前端，与 `docs/archi
   - 通用「用户名或密码错误」（`INVALID_CREDENTIALS`）防枚举语义。
   - 记住我：勾选后随登录请求携带 `rememberMe: true`（后端据此签发 refresh Cookie）。
   - 登录成功回跳 `redirect`（仅接受以 `/` 开头且非 `//` 的同源路径，否则回 `/`）。
+- **注册页**（`/register`）：用户名、密码、确认密码、图形验证码、注册按钮、返回登录入口。
+  - 前端即时校验：用户名 3–32 字符 `[a-zA-Z0-9_.-]`、密码 8–64 位含字母与数字、确认密码一致、验证码必填。
+  - 提交中禁用按钮防重复提交；密码/确认密码全程掩码。
+  - 错误按错误码分支：`VALIDATION_ERROR`（`details.fieldErrors` 定位字段）、`CAPTCHA_INVALID`/`CAPTCHA_EXPIRED`（自动刷新验证码）、`USERNAME_TAKEN`（用户名已被使用）、`TOO_MANY_REQUESTS`（限流）。
+  - 注册成功不自动登录，跳转 `/login` 并提示「注册成功，请登录」；已登录访问注册页引导至首页。
+  - 不收集邮箱（`User.email` 为 `string | null`），接口字段严格按 `docs/register/architecture-addendum.md` §4。
 - **找回密码页**（`/forgot-password`）：用户名 → 发送邮箱验证码（通用话术防枚举）→ 输入验证码 + 新密码 + 确认密码 → 重置成功返回登录。
 - **首页占位页**（`/`，受保护）：调用 `/api/auth/me` 展示当前用户名与邮箱、退出登录入口。
 - **认证状态**：accessToken 仅存内存（模块变量，不落 localStorage/sessionStorage）；应用启动调 `/api/auth/refresh` 恢复会话（记住我）；路由守卫未登录跳 `/login?redirect=...`。
@@ -82,6 +88,7 @@ frontend/
     │   └── FormField.tsx   # 带 label 与错误提示的输入字段
     ├── pages/
     │   ├── LoginPage.tsx
+    │   ├── RegisterPage.tsx
     │   ├── ForgotPasswordPage.tsx
     │   └── HomePage.tsx
     ├── utils/
@@ -94,5 +101,6 @@ frontend/
 ## 说明与约定
 
 - 接口字段、状态码、错误码均以 `docs/architecture.md` 第 5 章为准，前端不新增字段。
+- 注册增量（`/register`、`POST /api/auth/register`、`USERNAME_TAKEN`）以 `docs/register/architecture-addendum.md` 为契约；注册不收集邮箱、不签发令牌、不自动登录。
 - 敏感信息（密码、验证码、令牌）不出现在 URL 查询参数、浏览器历史或日志中。
 - refresh_token 由后端以 `HttpOnly + Secure + SameSite=Strict` Cookie 下发，前端不直接读写。

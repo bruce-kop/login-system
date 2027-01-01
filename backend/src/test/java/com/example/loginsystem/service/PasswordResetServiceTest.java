@@ -59,6 +59,17 @@ class PasswordResetServiceTest {
     }
 
     @Test
+    void registeredUserWithoutEmailGetsGenericResponseWithoutAttemptingMail() {
+        when(users.findByUsername("new-user")).thenReturn(Optional.of(
+                new UserAccount("new-user", "hash", null)));
+
+        service.requestCode("new-user", requestInfo);
+
+        assertThat(store.get("pwd:reset:new-user")).isEmpty();
+        verify(mail, never()).sendPasswordResetCode(anyString(), anyString());
+    }
+
+    @Test
     void validCodeChangesBcryptHashAndRevokesSessions() {
         UserAccount user = new UserAccount("alice", "old-hash", "alice@example.com");
         when(users.findByUsername("alice")).thenReturn(Optional.of(user));
