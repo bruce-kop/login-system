@@ -25,11 +25,10 @@ if [[ -f docs/test-report.md ]] && ! grep -q '\[x\] 允许提交 GitHub' docs/te
   [[ "$ans" == "y" || "$ans" == "Y" ]] || exit 1
 fi
 
-if git ls-remote --exit-code "$URL" HEAD >/dev/null 2>&1; then
-  echo "==> 远端仓库已存在：$URL"
+if GIT_TERMINAL_PROMPT=0 git ls-remote "$URL" >/dev/null 2>&1; then
+  echo "==> 远端仓库可访问：$URL"
 else
-  echo "==> 无法访问 $URL（仓库不存在或本机 GitHub 凭据未生效）"
-  echo "    先在 GitHub 创建空仓库，或本机执行 gh auth login / 配置 SSH key / git credential。" >&2
+  echo "==> 无法访问 $URL（仓库不存在或本机 GitHub 凭据未生效）" >&2
   exit 1
 fi
 
@@ -46,6 +45,11 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 
 git branch -M "$BRANCH"
+if ! GIT_TERMINAL_PROMPT=0 git push --dry-run -u origin "$BRANCH" >/dev/null 2>&1; then
+  echo "==> shell 缺少 GitHub 推送凭据：请在 Orca 中使用 Commit & Push（走应用内 GitHub 登录），" >&2
+  echo "    或在终端执行 gh auth login / 配置 SSH key / git credential-osxkeychain 后重试。" >&2
+  exit 1
+fi
 echo "==> 推送 origin/$BRANCH"
 git push -u origin "$BRANCH"
 echo "完成：https://github.com/${REPO}"
