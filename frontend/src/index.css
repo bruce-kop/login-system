@@ -244,6 +244,11 @@ body {
   text-align: center;
 }
 
+.auth-footer-divider {
+  margin: 0 8px;
+  color: var(--color-muted);
+}
+
 .link {
   color: var(--color-primary);
   text-decoration: none;
