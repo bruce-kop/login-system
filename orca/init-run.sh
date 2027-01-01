@@ -15,6 +15,7 @@ if [[ -z "${ORCA_TERMINAL_HANDLE:-}" ]]; then
 fi
 
 extract_id() {
+  local prefix="${1:-}"
   python3 -c '
 import json,sys
 obj=json.loads(sys.stdin.read())
@@ -23,7 +24,7 @@ if not obj.get("ok"):
 def find(o,prefix):
     if isinstance(o,dict):
         for k,v in o.items():
-            if isinstance(v,str) and v.startswith(prefix): return v
+            if isinstance(v,str) and (not prefix or v.startswith(prefix)): return v
             r=find(v,prefix)
             if r: return r
     elif isinstance(o,list):
@@ -31,11 +32,11 @@ def find(o,prefix):
             r=find(v,prefix)
             if r: return r
     return None
-rid=find(obj,"run_") or find(obj,"task_") or find(obj,"gate_")
+rid=find(obj,sys.argv[1]) or find(obj,"run_") or find(obj,"task_") or find(obj,"gate_")
 if not rid:
     sys.stderr.write("未能从返回值解析 ID: "+json.dumps(obj,ensure_ascii=False)+"\n"); sys.exit(1)
 print(rid)
-'
+' "$prefix"
 }
 
 echo "==> 创建 Run"
@@ -66,10 +67,10 @@ T8="$(make_task T8-delivery "T8 提交 GitHub 与交付" "[\"$T7\"]")"
 echo "==> 创建决策门"
 GATE1="$("$ORCA" orchestration gate-create --task "$T3" \
   --question "架构设计是否通过评审并允许并行派发 T4/T5/T6？" \
-  --options '["通过","需修改"]' --json | extract_id)"
+  --options '["通过","需修改"]' --json | extract_id gate_)"
 GATE2="$("$ORCA" orchestration gate-create --task "$T7" \
   --question "测试报告门禁是否通过并允许推送 GitHub？" \
-  --options '["允许推送","阻断修复"]' --json | extract_id)"
+  --options '["允许推送","阻断修复"]' --json | extract_id gate_)"
 echo "GATE_ARCH=$GATE1"
 echo "GATE_QA=$GATE2"
 
